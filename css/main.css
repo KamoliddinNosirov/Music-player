@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: url(../imgs/earth-facts-jpg.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: block;
+  height: 300px;
+}
+.modal.active .modal_info {
+  height: 300px;
+}
+
+.modal2.active {
+  display: block;
+}
+
+.modal {
+  width: 27%;
+  z-index: 99;
+  height: 0px;
+  position: absolute;
+  transition: all 0.5s ease;
+  top: 19%;
+  left: 37%;
+  display: none;
+}
+.modal .modal_info {
+  width: 60%;
+  height: 300px;
+  padding: 15px;
+  transition: all 0.5s ease;
+  background-color: rgba(128, 128, 128, 0.291);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex !important;
+  overflow-y: scroll;
+  flex-wrap: wrap !important;
+  color: white;
+}
+.modal .modal_info h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.modal .modal_info h3 i {
+  font-size: 15px;
+}
+
+.modal2 {
+  width: 27%;
+  z-index: 99;
+  position: absolute;
+  transition: all 0.5s ease;
+  top: 19%;
+  display: none;
+  left: 47%;
+}
+.modal2 .info {
+  width: 60%;
+  height: 320px;
+  transition: all 0.5s ease;
+  background-color: rgba(55, 55, 55, 0.291);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+.modal2 .info i {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  transition: all 0.3s ease;
+  transform: rotate(90deg);
+}
+.modal2 .info i:hover {
+  transform: rotate(270deg);
+  color: #03a9f4;
+}
+.modal2 .info img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+.modal2 .info .content {
+  width: 100%;
+  height: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.modal2 .info .content h1 {
+  width: 100%;
+  position: absolute;
+  color: white;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  transition: all 4s ease;
+}
+.modal2 .info .content h1:nth-child(1) {
+  color: transparent;
+  -webkit-text-stroke: 1px #03a9f4;
+}
+.modal2 .info .content h1:nth-child(2) {
+  color: #03a9f4;
+  animation: newanime 4s ease-in-out infinite;
+}
+.modal2 .info p {
+  padding: 10px 0px;
+  transition: all 0.3s ease;
+}
+.modal2 .info p:hover {
+  color: #03a9f4;
+}
+.modal2 .info .p_info {
+  padding: 0px;
+}
+
+#volume {
+  display: block;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+.block {
+  position: absolute;
+  width: 400px;
+  padding: 20px;
+  border-radius: 15px;
+  height: 580px;
+  background-color: rgba(0, 0, 0, 0.143);
+  backdrop-filter: blur(5px);
+  color: white;
+}
+.block .menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.block .menu .itag {
+  font-size: 22px;
+}
+.block .menu .itag:hover {
+  cursor: pointer;
+  transform: scale(1.1);
+  color: aqua;
+}
+.block .content {
+  width: 100%;
+  height: 80px;
+  text-align: center;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.block .content h1 {
+  width: 100%;
+  position: absolute;
+  color: white;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  transition: all 4s ease;
+}
+.block .content h1:nth-child(1) {
+  color: transparent;
+  -webkit-text-stroke: 1px #03a9f4;
+}
+.block .content h1:nth-child(2) {
+  color: #03a9f4;
+  animation: newanime 4s ease-in-out infinite;
+}
+.block .imgdiv {
+  height: 210px;
+  width: 100%;
+  object-fit: cover;
+}
+.block .imgdiv .imgmusic {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 0 auto;
+  display: block;
+  animation: animate 8s linear infinite;
+  animation-play-state: paused;
+}
+.block .voice {
+  width: 100%;
+  margin-top: 20px;
+  font-size: 20px;
+  text-align: center;
+}
+.block .time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.block .box {
+  width: 100%;
+  border: 2px solid white;
+  height: 10px;
+  border-radius: 10px;
+  margin-top: 20px;
+  position: relative;
+  cursor: pointer;
+}
+.block .box span {
+  position: absolute;
+  left: 0.2px;
+  bottom: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  background-color: aqua;
+  border: 1px;
+  height: 6px;
+}
+.block .play {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 30px;
+  align-items: center;
+}
+.block .play .big {
+  background-color: transparent;
+  border: none;
+}
+.block .play .big .stop {
+  font-size: 40px !important;
+  color: white;
+}
+.block .play .icon_play {
+  font-size: 25px;
+  transition: all 0.3s ease;
+}
+.block .play .icon_play:hover {
+  cursor: pointer;
+  transform: scale(1.1);
+  color: aqua;
+}
+
+@keyframes newanime {
+  0%, 100% {
+    cLip-path: polygon(0% 45%, 15% 44%, 32% 50%, 54% 60%, 70% 61%, 84% 59%, 100% 52%, 100% 100%, 0% 100%);
+  }
+  50% {
+    cLip-path: polygon(0 60%, 16% 65%, 34% 66%, 51% 62%, 67% 50%, 84% 45%, 100% 46%, 100% 100%, 0% 100%);
+  }
+}
+@keyframes animate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.block.play .imgmusic {
+  animation-play-state: running;
+}
+
+@media (max-width: 476px) {
+  .block {
+    width: 100%;
+    backdrop-filter: blur(0px);
+    background-color: transparent;
+  }
+}/*# sourceMappingURL=main.css.map */
