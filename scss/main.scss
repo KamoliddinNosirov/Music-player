@@ -16,6 +16,15 @@ body {
     justify-content: center;
 }
 
+.audio{
+    display: flex;
+    justify-content: center;
+    align-items:start;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
 .modal.active {
     display: block;
     height: 300px;
