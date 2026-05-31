@@ -69,3 +69,35 @@ function audioPlay() {
 }
 
 play.addEventListener("click", audioPlay)
+
+const progress = (e)=>{
+    const duration = e.srcElement.duration 
+    const currentTime = e.srcElement.currentTime
+
+    start.textContent = formatData(duration)
+    end.textContent = formatData(currentTime)
+
+    var audioProgress = (currentTime * 100) / duration;
+
+    progres.style.width = `${audioProgress}%`
+}
+
+const formatData = (data)=>{
+    const minut = Math.floor(data / 60)
+    const sekond = Math.floor(data % 60)
+
+    return ` ${minut < 10 ? "0" : ""}${minut} :
+    ${sekond < 10 ? "0" : ""}${sekond}`
+}
+
+const changeProgress = (e)=>{
+    const currentPoint = e.offsetX;
+    const fullWidth = progressBar.clientWidth
+
+    audio.currentTime = (currentPoint * audio.duration) / fullWidth
+    
+}
+
+audio.addEventListener("timeupdate", progress)
+
+progressBar.addEventListener("click", changeProgress)
