@@ -11,13 +11,11 @@ const end = document.querySelector(".end")
 const progres = document.querySelector(".line")
 const progressBar = document.querySelector(".box")
 const volume = document.querySelector("#volume")
-const ovoz = document.querySelector("#ovoz")
 const aboutme = document.querySelector("#aboutme")
 const modal = document.querySelector("#modalclass")
 const menu = document.querySelector("#menuclass")
 const modal2 = document.querySelector(".modal2")
 const modal_info = document.querySelector(".modal_info")
-const h3tag = document.querySelector("#h3class")
 
 
 const musics = ["Billie Eilish - Lovely", "Yengib o't", "Konsta", "Odamlar nima deydi", "Ramil", "Rauf Faik - метро", "Shoxruh Ergashev"]
@@ -95,8 +93,8 @@ const progress = (e) => {
         start.textContent = formatData(duration)
         end.textContent = formatData(currentTime)
     } else {
-        start.textContent = "00:00"
-        end.textContent = "00:00"
+        start.textContent = "00 : 00"
+        end.textContent = "00 : 00"
     }
 
 
