@@ -126,10 +126,12 @@ body {
   transition: all 4s ease;
 }
 .modal2 .info .content h1:nth-child(1) {
+  width: 100%;
   color: transparent;
   -webkit-text-stroke: 1px #03a9f4;
 }
 .modal2 .info .content h1:nth-child(2) {
+  width: 100%;
   color: #03a9f4;
   animation: newanime 4s ease-in-out infinite;
 }

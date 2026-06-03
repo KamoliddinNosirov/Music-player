@@ -20,8 +20,23 @@ const modal_info = document.querySelector(".modal_info")
 const h3tag = document.querySelector("#h3class")
 
 
-const musics = ["Billie Eilish - Lovely", "Elmurod Haqnazarov ", "Konsta", "Odamlar nima deydi", "Ramil", "Rauf Faik - метро", "Shoxruh Ergashev"]
+const musics = ["Billie Eilish - Lovely", "Yengib o't", "Konsta", "Odamlar nima deydi", "Ramil", "Rauf Faik - метро", "Shoxruh Ergashev"]
 
+menu.addEventListener("click", ()=>{
+    modal.classList.toggle("active")
+    modal2.classList.remove("active")
+})
+
+aboutme.addEventListener("click", ()=>{
+    modal2.classList.toggle("active")
+    modal.classList.remove("active")
+})
+
+musics.forEach((e)=>{
+    modal_info.innerHTML +=`
+    <h3 id="h3class"> <i class="fa-solid fa-music"></i>${e}</h3>
+    `
+})
 
 var index = 0
 
@@ -34,7 +49,7 @@ const changeMusic = (id) => {
 
 changeMusic(index)
 
-nextBtn.addEventListener("click", () => {
+function nextMusic() {
     if (index < musics.length - 1) index++
     else index = 0
 
@@ -42,10 +57,9 @@ nextBtn.addEventListener("click", () => {
 
     audio.pause()
     audioPlay()
-})
+}
 
-
-priveBtn.addEventListener("click", () => {
+function priveMusic() {
     if (index > 0) index--
     else index = musics.length - 1
 
@@ -53,7 +67,10 @@ priveBtn.addEventListener("click", () => {
 
     audio.pause()
     audioPlay()
-})
+}
+
+nextBtn.addEventListener("click", nextMusic)
+priveBtn.addEventListener("click", priveMusic)
 
 
 function audioPlay() {
@@ -70,19 +87,25 @@ function audioPlay() {
 
 play.addEventListener("click", audioPlay)
 
-const progress = (e)=>{
-    const duration = e.srcElement.duration 
+const progress = (e) => {
+    const duration = e.srcElement.duration
     const currentTime = e.srcElement.currentTime
 
-    start.textContent = formatData(duration)
-    end.textContent = formatData(currentTime)
+    if (duration) {
+        start.textContent = formatData(duration)
+        end.textContent = formatData(currentTime)
+    } else {
+        start.textContent = "00:00"
+        end.textContent = "00:00"
+    }
+
 
     var audioProgress = (currentTime * 100) / duration;
 
     progres.style.width = `${audioProgress}%`
 }
 
-const formatData = (data)=>{
+const formatData = (data) => {
     const minut = Math.floor(data / 60)
     const sekond = Math.floor(data % 60)
 
@@ -90,13 +113,37 @@ const formatData = (data)=>{
     ${sekond < 10 ? "0" : ""}${sekond}`
 }
 
-const changeProgress = (e)=>{
+const changeProgress = (e) => {
     const currentPoint = e.offsetX;
     const fullWidth = progressBar.clientWidth
 
     audio.currentTime = (currentPoint * audio.duration) / fullWidth
-    
+
 }
+
+const changeVolume = () => {
+    audio.volume = Number(volume.value)
+}
+
+document.addEventListener("keydown", (e) => {
+   if (e.key == "ArrowRight") {
+        nextMusic()
+    } else if (e.key == "ArrowLeft") {
+        priveMusic()
+    } else if (e.key == " ") {
+        audioPlay()
+    } else if (e.key == "ArrowDown") {
+        const step = 0.05
+        audio.volume = Math.max(0, audio.volume - step)
+        volume.value = audio.volume
+    } else if (e.key == "ArrowUp") {
+        const step = 0.05
+        audio.volume = Math.min(1, audio.volume + step)
+        volume.value = audio.volume
+    }
+})
+
+volume.addEventListener("input", changeVolume)
 
 audio.addEventListener("timeupdate", progress)
 

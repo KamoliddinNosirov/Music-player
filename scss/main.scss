@@ -128,11 +128,13 @@ body {
             }
     
             h1:nth-child(1) {
+                width: 100%;
                 color: transparent;
                 -webkit-text-stroke: 1px #03a9f4;
             }
     
             h1:nth-child(2) {
+                width: 100%;
                 color: #03a9f4;
                 animation: newanime 4s ease-in-out infinite;
             }
